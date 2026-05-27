@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Environmental Facts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .fact-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: 600;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .fact-counter {
+            color: #999;
+            margin-top: 20px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .fact-box {
+                font-size: 1em;
+                padding: 20px;
+                min-height: 120px;
+            }
+
+            button {
+                padding: 12px 30px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 Environmental Facts</h1>
+        <p class="subtitle">Learn something new about our planet</p>
+        
+        <div class="fact-box" id="factBox">
+            Click the button to discover a random environmental fact!
+        </div>
+        
+        <button onclick="displayRandomFact()">Get Random Fact</button>
+        <div class="fact-counter">
+            <span id="factNumber">0</span> / <span id="totalFacts">0</span> facts revealed
+        </div>
+    </div>
+
+    <script>
+        const facts = [
+            "The Earth loses 137 plant, animal and insect species every single day due to rainforest destruction.",
+            "Recycling one aluminum can save the energy required to power a laptop for three hours.",
+            "It takes 2,700 liters of water to make one cotton shirt.",
+            "The average person generates 4.3 pounds of trash per day.",
+            "About 91% of all plastic ever created has never been recycled.",
+            "Planting a single tree will absorb approximately one ton of carbon dioxide over its lifetime.",
+            "Fossil fuels take over 300 million years to form, yet we use them up in mere centuries.",
+            "Every minute, about 2,000 tons of CO2 are released into the atmosphere.",
+            "Oceans absorb about 25% of human-produced carbon dioxide emissions.",
+            "Deforestation is responsible for approximately 15% of global carbon dioxide emissions.",
+            "A single plastic bag takes 1,000 years to decompose in the environment.",
+            "Approximately 24 billion tons of fertile soil are lost each year due to erosion.",
+            "Bees pollinate about 75% of the world's flowering plants and crops.",
+            "The Great Barrier Reef has lost about half its coral due to bleaching events.",
+            "Renewable energy sources now account for about 30% of global electricity generation.",
+            "Electric vehicles can reduce carbon emissions by up to 50% compared to gas-powered cars.",
+            "One-third of the food produced globally is wasted.",
+            "The world's coral reefs support about 25% of all marine species despite covering only 1% of the ocean floor.",
+            "Methane produced by livestock accounts for about 14.5% of global greenhouse gas emissions.",
+            "Switching to a plant-based diet can reduce your carbon footprint by up to 73%."
+        ];
+
+        let factsRevealed = 0;
+
+        function displayRandomFact() {
+            const randomIndex = Math.floor(Math.random() * facts.length);
+            const randomFact = facts[randomIndex];
+            
+            const factBox = document.getElementById('factBox');
+            factBox.style.opacity = '0';
+            
+            setTimeout(() => {
+                factBox.textContent = randomFact;
+                factBox.style.opacity = '1';
+            }, 200);
+
+            factsRevealed++;
+            document.getElementById('factNumber').textContent = factsRevealed;
+            document.getElementById('totalFacts').textContent = facts.length;
+        }
+
+        // Display initial total facts count
+        document.getElementById('totalFacts').textContent = facts.length;
+    </script>
+
+    <style>
+        .fact-box {
+            transition: opacity 0.2s ease-in-out;
+        }
+    </style>
+</body>
+</html>
